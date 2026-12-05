@@ -410,6 +410,12 @@
     </div>
 
 
+        <section aria-labelledby="margin-title" style="margin: 20px; padding: 18px; background: white; color: #1e293b; border-radius: 10px;">
+            <h2 id="margin-title">融資融券</h2>
+            <p id="margin-status" role="status">請先選擇股票與日期。</p>
+            <div id="margin-balances" hidden></div>
+        </section>
+
         <section aria-labelledby="daily-report-title" style="margin: 20px; padding: 18px; background: white; color: #1e293b; border-radius: 10px;">
             <h2 id="daily-report-title">每日籌碼報告</h2>
             <button type="button" id="copy-daily-report" disabled>複製到 LINE</button>
@@ -465,6 +471,50 @@
                 reportStatus.textContent = '請選取報告文字後手動複製。';
             }
         });
+
+
+        let marginRequest = 0;
+        const marginStatus = document.getElementById('margin-status');
+        const marginBalances = document.getElementById('margin-balances');
+
+        async function loadMargin(code, date) {
+            const request = ++marginRequest;
+            marginBalances.hidden = true;
+            marginStatus.textContent = '讀取融資融券…';
+            const isCurrent = () => request === marginRequest &&
+                String(currentStock) === code && currentDate === date;
+            try {
+                const response = await fetch('data/market_output/margin_' + date.replaceAll('-', '') + '.json',
+                    { cache: 'no-cache' });
+                if (!isCurrent()) return;
+                if (response.status === 404) {
+                    marginStatus.textContent = '此交易日尚無融資融券資料。';
+                    return;
+                }
+                if (!response.ok) throw new Error(response.status);
+                const snapshot = await response.json();
+                if (!isCurrent()) return;
+                if (snapshot.trade_date !== date) throw new Error('日期不符');
+                const balances = Object.hasOwn(snapshot.stocks, code) ? snapshot.stocks[code] : null;
+                if (!balances) {
+                    marginStatus.textContent = '同日官方報表未列此股票。';
+                    return;
+                }
+                const format = new Intl.NumberFormat('zh-TW');
+                const change = new Intl.NumberFormat('zh-TW', { signDisplay: 'exceptZero' });
+                const source = balances.market === 'TWSE' ? '臺灣證券交易所' : '證券櫃檯買賣中心';
+                marginBalances.textContent = [
+                    '融資餘額 ' + format.format(balances.margin_balance) +
+                        '（增減 ' + change.format(balances.margin_change) + '）',
+                    '融券餘額 ' + format.format(balances.short_balance) +
+                        '（增減 ' + change.format(balances.short_change) + '）'
+                ].join(' ｜ ');
+                marginBalances.hidden = false;
+                marginStatus.textContent = source + ' ｜ ' + date + ' ｜ ' + snapshot.unit;
+            } catch {
+                if (isCurrent()) marginStatus.textContent = '目前無法讀取此日融資融券。';
+            }
+        }
 
         let reportRequest = 0;
 
@@ -667,6 +717,7 @@
         function renderDashboard(data) {
             if (String(data.stock.code) === String(currentStock) && data.stock.date === currentDate) {
                 loadPublishedReport(String(data.stock.code), data.stock.date);
+                loadMargin(String(data.stock.code), data.stock.date);
             }
             let stock = data.stock;
             let market = data.market;
