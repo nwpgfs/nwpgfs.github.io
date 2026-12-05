@@ -418,6 +418,35 @@
         </section>
     <script>
 
+
+        // 股票簡稱取自交易所及櫃買中心的盤後行情。
+        const companyNames = new Map(Object.entries({
+            "1519": "華城",
+            "2454": "聯發科",
+            "3014": "聯陽",
+            "3234": "光環",
+            "3297": "杭特",
+            "3490": "單井",
+            "3661": "世芯-KY",
+            "3717": "聯嘉投控",
+            "4908": "前鼎",
+            "4961": "天鈺",
+            "6187": "萬潤",
+            "6223": "旺矽",
+            "6290": "良維",
+            "6573": "虹揚-KY",
+            "6669": "緯穎",
+            "6811": "宏碁資訊",
+            "7751": "竑騰",
+            "8383": "千附"
+        }));
+
+        function stockLabel(code, sourceName) {
+            const name = String(sourceName ?? '').trim();
+            const company = name && name !== String(code) ? name : companyNames.get(String(code));
+            return company ? [code, company].filter(Boolean).join(' ') : String(code || '—');
+        }
+
         const reportText = document.getElementById('daily-report-text');
         const reportStatus = document.getElementById('daily-report-status');
         const copyReport = document.getElementById('copy-daily-report');
@@ -515,7 +544,7 @@
             stocks.forEach(code => {
                 let opt = document.createElement('option');
                 opt.value = code;
-                opt.innerText = code;
+                opt.innerText = stockLabel(code);
                 selStock.appendChild(opt);
             });
 
@@ -644,8 +673,8 @@
             let conc = data.concentration || {};
             let key_brokers = data.key_brokers || {};
 
-            document.getElementById('header-title').innerText = `📊 【${stock.code || stock.name}】主力籌碼量化儀表板`;
-            document.getElementById('obs-code').innerText = stock.code || stock.name || '--';
+            document.getElementById('header-title').innerText = `📊 【${stockLabel(stock.code, stock.name)}】主力籌碼量化儀表板`;
+            document.getElementById('obs-code').innerText = stockLabel(stock.code, stock.name);
             document.getElementById('obs-date').innerText = stock.date || '--';
             document.getElementById('obs-start').innerText = stock.observation_start || '--';
             document.getElementById('obs-days').innerText = stock.observation_days || '--';
