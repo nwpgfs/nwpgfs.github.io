@@ -131,6 +131,23 @@
         .chart-box.clickable { cursor: zoom-in; }
         .chart-box.clickable:hover { border-color: #93c5fd; }
         .chart-header { margin-bottom: 10px; }
+        .broker-nav {
+            display: grid;
+            grid-template-columns: auto auto minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 6px;
+            width: min(100%, 32rem);
+            min-width: 0;
+        }
+        .broker-nav label { font-size: 13px; font-weight: bold; color: #475569; }
+        .broker-nav .nav-btn { min-width: 2.5rem; padding: 5px 8px; }
+        .broker-nav select { width: 100%; min-width: 0; font-weight: bold; }
+        @media (max-width: 600px) {
+            .broker-nav { grid-template-columns: auto minmax(0, 1fr) auto; }
+            .broker-nav label { grid-column: 1 / -1; }
+            .broker-nav .nav-btn { min-height: 44px; }
+        }
+
         .chart-title { 
             font-size: 15px; 
             font-weight: bold; 
@@ -378,11 +395,11 @@
                         <div class="chart-title" style="color: #0284c7;">📈 5. 核心分點每日增減歷程 & 累計走勢 (時間序列)</div>
                         <div class="chart-explain">選定分點在每日的買賣超柱狀增減（紅買綠賣），對比自起算日之累計部位走勢（藍線）與股價（橘虛線）。</div>
                     </div>
-                    <div style="display: flex; align-items: center; gap: 6px;">
-                        <label style="font-size: 13px; font-weight:bold; color: #475569;">選擇觀察分點：</label>
-                        <button class="nav-btn" id="btn-prev-broker" style="padding: 5px 10px;" title="上一個分點">◀</button>
-                        <select id="select-history-broker" style="min-width: 180px; font-weight:bold;"></select>
-                        <button class="nav-btn" id="btn-next-broker" style="padding: 5px 10px;" title="下一個分點">▶</button>
+                    <div class="broker-nav">
+                        <label for="select-history-broker">選擇觀察分點：</label>
+                        <button class="nav-btn" id="btn-prev-broker" type="button" title="上一個分點" aria-label="上一個分點">◀</button>
+                        <select id="select-history-broker"></select>
+                        <button class="nav-btn" id="btn-next-broker" type="button" title="下一個分點" aria-label="下一個分點">▶</button>
                     </div>
                 </div>
                 <div class="svg-container" id="chart-history-trend" style="min-height: 330px;"></div>
