@@ -1144,12 +1144,32 @@
             }
         });
 
+        const brokerTrendContainer = document.getElementById('chart-history-trend');
+
+        function brokerDateTicks(count, stepX, viewWidth, renderedWidth) {
+            if (count < 2) return new Set(count ? [0] : []);
+            const minimumGap = Math.max(36, 40 * viewWidth / (renderedWidth || viewWidth));
+            const minimumStep = Math.ceil(minimumGap / stepX);
+            const intervals = Math.max(1, Math.floor((count - 1) / minimumStep));
+            return new Set(Array.from({length: intervals + 1},
+                (_, index) => Math.round(index * (count - 1) / intervals)));
+        }
+
+        let lastBrokerTrendWidth = brokerTrendContainer.clientWidth;
+        new ResizeObserver(() => {
+            const width = brokerTrendContainer.clientWidth;
+            if (width === lastBrokerTrendWidth) return;
+            lastBrokerTrendWidth = width;
+            const broker = document.getElementById('select-history-broker').value;
+            if (width && broker) renderHistoricalTrend(broker);
+        }).observe(brokerTrendContainer);
+
         // 繪製單一分點的歷史時間序列圖表 (淺色風格 + 標示買賣超屬性)
         function renderHistoricalTrend(targetBroker) {
             let history = stockHistoryCache[currentStock] || [];
             if (history.length === 0) return;
 
-            let dates = history.map(h => h.stock.date.slice(5));
+            let dates = history.map(h => h.stock.date);
             let prices = history.map(h => h.market.close);
             let brokerObj = currentBrokersObjects.find(b => b.broker === targetBroker);
             let isBuyer = brokerObj ? (brokerObj.type === 'buy') : true;
@@ -1179,6 +1199,7 @@
             let count = dates.length;
             let stepX = count > 1 ? chartW / (count - 1) : chartW;
             let barW = Math.max(6, Math.min(22, (chartW / count) * 0.5));
+            const dateTicks = brokerDateTicks(count, stepX, svgW, brokerTrendContainer.clientWidth);
 
             let netZeroY = pT + (chartH / 2);
 
@@ -1218,8 +1239,9 @@
                     svg += `<text x="${x}" y="${textY}" fill="${color}" font-size="10" font-weight="bold" text-anchor="middle">${net > 0 ? '+' : ''}${Math.round(net)}</text>`;
                 }
 
-                // 日期文字
-                svg += `<text x="${x}" y="${svgH - 12}" fill="#64748b" font-size="11" text-anchor="middle">${dates[i]}</text>`;
+                if (dateTicks.has(i)) {
+                    svg += `<text x="${x}" y="${svgH - 12}" fill="#64748b" font-size="11" text-anchor="middle">${dates[i].slice(5)}</text>`;
+                }
             });
 
             // 2. 繪製收盤價走勢折線 (橘色虛線)
@@ -1249,8 +1271,14 @@
                 }
             });
 
+            // Keep every date and its values available even when the axis label is omitted.
+            const hitWidth = count > 1 ? stepX : chartW;
+            dates.forEach((date, i) => {
+                const x = count > 1 ? pL + i * stepX : pL + chartW / 2;
+                svg += `<rect x="${x - hitWidth / 2}" y="${pT}" width="${hitWidth}" height="${svgH - pT}" fill="transparent"><title>${date}｜當日淨買賣 ${dailyNets[i].toFixed(2)} 張｜累計 ${cumNets[i].toFixed(2)} 張｜收盤 ${prices[i]} 元</title></rect>`;
+            });
             svg += `</svg>`;
-            document.getElementById('chart-history-trend').innerHTML = svg;
+            brokerTrendContainer.innerHTML = svg;
         }
 
         // 渲染每日買賣消長矩陣表格 (分組標題：買超分點 vs 賣超分點)
