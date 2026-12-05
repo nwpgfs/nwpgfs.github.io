@@ -143,9 +143,12 @@
         .broker-nav .nav-btn { min-width: 2.5rem; padding: 5px 8px; }
         .broker-nav select { width: 100%; min-width: 0; font-weight: bold; }
         @media (max-width: 600px) {
-            .broker-nav { grid-template-columns: auto minmax(0, 1fr) auto; }
-            .broker-nav label { grid-column: 1 / -1; }
+            .broker-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .broker-nav label { grid-area: 1 / 1 / 2 / -1; }
+            .broker-nav select { grid-area: 2 / 1 / 3 / -1; padding-inline: 8px; }
             .broker-nav .nav-btn { min-height: 44px; }
+            #btn-prev-broker { grid-area: 3 / 1 / 4 / 2; }
+            #btn-next-broker { grid-area: 3 / 2 / 4 / 3; }
         }
 
         .chart-title { 
