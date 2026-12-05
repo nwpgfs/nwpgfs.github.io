@@ -1271,14 +1271,57 @@
                 }
             });
 
-            // Keep every date and its values available even when the axis label is omitted.
             const hitWidth = count > 1 ? stepX : chartW;
-            dates.forEach((date, i) => {
-                const x = count > 1 ? pL + i * stepX : pL + chartW / 2;
-                svg += `<rect x="${x - hitWidth / 2}" y="${pT}" width="${hitWidth}" height="${svgH - pT}" fill="transparent"><title>${date}｜當日淨買賣 ${dailyNets[i].toFixed(2)} 張｜累計 ${cumNets[i].toFixed(2)} 張｜收盤 ${prices[i]} 元</title></rect>`;
+            const dayX = index => count > 1 ? pL + index * stepX : pL + chartW / 2;
+            const axisY = svgH - 25;
+            svg += `<line x1="${pL}" y1="${axisY}" x2="${svgW - pR}" y2="${axisY}" stroke="#cbd5e1"/>`;
+            dates.forEach((date, index) => {
+                const x = dayX(index);
+                const tickLength = dateTicks.has(index) ? 6 : 3;
+                svg += `<line x1="${x}" y1="${axisY}" x2="${x}" y2="${axisY + tickLength}" stroke="#64748b"/>`;
+                svg += `<rect data-broker-day="${index}" x="${x - hitWidth / 2}" y="${pT}" width="${hitWidth}" height="${svgH - pT}" fill="transparent"/>`;
             });
-            svg += `</svg>`;
+            svg += `<g data-broker-cursor visibility="hidden" pointer-events="none" aria-hidden="true">
+                <line y1="${pT}" y2="${axisY + 6}" stroke="#334155" stroke-width="1.4" stroke-dasharray="4 3"/>
+                <g data-broker-tooltip>
+                    <rect width="190" height="85" rx="6" fill="#0f172a" opacity="0.95"/>
+                    <text x="10" y="18" fill="#f8fafc" font-size="13" font-weight="700"></text>
+                    <text x="10" y="37" fill="#f8fafc" font-size="12"></text>
+                    <text x="10" y="55" fill="#f8fafc" font-size="12"></text>
+                    <text x="10" y="73" fill="#f8fafc" font-size="12"></text>
+                </g>
+            </g></svg>`;
             brokerTrendContainer.innerHTML = svg;
+
+            const chart = brokerTrendContainer.querySelector('svg');
+            const cursor = chart.querySelector('[data-broker-cursor]');
+            const line = cursor.querySelector('line');
+            const tooltip = cursor.querySelector('[data-broker-tooltip]');
+            const values = tooltip.querySelectorAll('text');
+            const signed = new Intl.NumberFormat('zh-TW', {signDisplay: 'exceptZero', maximumFractionDigits: 2});
+            const price = new Intl.NumberFormat('zh-TW', {maximumFractionDigits: 2});
+
+            function showDay(index) {
+                const x = dayX(index);
+                line.setAttribute('x1', x);
+                line.setAttribute('x2', x);
+                const tooltipX = x + 200 <= svgW ? x + 10 : x - 200;
+                tooltip.setAttribute('transform', `translate(${tooltipX}, ${pT + 5})`);
+                values[0].textContent = dates[index];
+                values[1].textContent = `當日淨買賣 ${signed.format(dailyNets[index])} 張`;
+                values[2].textContent = `累計淨買賣 ${signed.format(cumNets[index])} 張`;
+                values[3].textContent = `收盤 ${price.format(prices[index])} 元`;
+                cursor.setAttribute('visibility', 'visible');
+            }
+
+            chart.querySelectorAll('[data-broker-day]').forEach(hit => {
+                const index = Number(hit.dataset.brokerDay);
+                hit.addEventListener('pointerenter', () => showDay(index));
+                hit.addEventListener('pointerdown', () => showDay(index));
+            });
+            chart.addEventListener('pointerleave', event => {
+                if (event.pointerType !== 'touch') cursor.setAttribute('visibility', 'hidden');
+            });
         }
 
         // 渲染每日買賣消長矩陣表格 (分組標題：買超分點 vs 賣超分點)
