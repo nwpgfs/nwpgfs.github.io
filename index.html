@@ -409,7 +409,60 @@
         </div>
     </div>
 
+
+        <section aria-labelledby="daily-report-title" style="margin: 20px; padding: 18px; background: white; color: #1e293b; border-radius: 10px;">
+            <h2 id="daily-report-title">每日籌碼報告</h2>
+            <button type="button" id="copy-daily-report" disabled>複製到 LINE</button>
+            <p id="daily-report-status" role="status">請先選擇股票與日期。</p>
+            <pre id="daily-report-text" style="white-space: pre-wrap; overflow-wrap: anywhere; font: inherit;"></pre>
+        </section>
     <script>
+
+        const reportText = document.getElementById('daily-report-text');
+        const reportStatus = document.getElementById('daily-report-status');
+        const copyReport = document.getElementById('copy-daily-report');
+
+        function showDailyReport(text, status = '') {
+            reportText.textContent = text;
+            reportStatus.textContent = status;
+            copyReport.disabled = !text;
+        }
+
+        copyReport.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(reportText.textContent);
+                reportStatus.textContent = '已複製日報。';
+            } catch {
+                reportStatus.textContent = '請選取報告文字後手動複製。';
+            }
+        });
+
+        let reportRequest = 0;
+
+        async function loadPublishedReport(code, date) {
+            const request = ++reportRequest;
+            const entry = (catalogData[code] || []).find(item => item.date === date);
+            if (!entry?.report_file) {
+                showDailyReport('', '此交易日尚無日報。');
+                return;
+            }
+            showDailyReport('', '讀取日報中…');
+            const isCurrent = () => request === reportRequest &&
+                String(currentStock) === code && currentDate === date;
+            try {
+                const response = await fetch(entry.report_file, { cache: 'no-cache' });
+                if (!response.ok) throw new Error(response.status);
+                const report = await response.json();
+                if (report.kind !== 'chip_daily_report' || report.stock_code !== code ||
+                    report.trade_date !== date || typeof report.report !== 'string' || !report.report.trim()) {
+                    throw new Error('日報資料格式錯誤');
+                }
+                if (isCurrent()) showDailyReport(report.report);
+            } catch {
+                if (isCurrent()) showDailyReport('', '目前無法讀取此日報。');
+            }
+        }
+
         let catalogData = {};
         let currentStock = "";
         let currentDate = "";
@@ -583,6 +636,9 @@
         }
 
         function renderDashboard(data) {
+            if (String(data.stock.code) === String(currentStock) && data.stock.date === currentDate) {
+                loadPublishedReport(String(data.stock.code), data.stock.date);
+            }
             let stock = data.stock;
             let market = data.market;
             let conc = data.concentration || {};
