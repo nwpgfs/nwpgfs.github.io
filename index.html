@@ -414,6 +414,14 @@
             <h2 id="margin-title">融資融券</h2>
             <p id="margin-status" role="status">請先選擇股票與日期。</p>
             <div id="margin-balances" hidden></div>
+            <p id="margin-history-status" role="status"></p>
+            <div id="margin-history-charts" hidden>
+                <h3>融資餘額</h3>
+                <svg id="margin-history-long" viewBox="0 0 720 180" role="img" style="width:100%;max-width:900px"></svg>
+                <h3>融券餘額</h3>
+                <svg id="margin-history-short" viewBox="0 0 720 180" role="img" style="width:100%;max-width:900px"></svg>
+            </div>
+
         </section>
 
         <section aria-labelledby="daily-report-title" style="margin: 20px; padding: 18px; background: white; color: #1e293b; border-radius: 10px;">
@@ -472,6 +480,92 @@
             }
         });
 
+
+
+        const historyCharts = document.getElementById('margin-history-charts');
+        const historyStatus = document.getElementById('margin-history-status');
+        let historyPromise;
+        let historyRequest = 0;
+
+        function drawBalanceChart(id, rows, key, label, color) {
+            const svg = document.getElementById(id);
+            const values = rows.map(row => row[key]).filter(Number.isFinite);
+            svg.replaceChildren();
+            svg.setAttribute('aria-label', label + '，交易單位');
+            if (!values.length) return;
+
+            const maximum = Math.max(...values);
+            const minimum = Math.min(...values);
+            const range = maximum - minimum || Math.max(1, maximum * 0.1);
+            const lower = maximum === minimum ? Math.max(0, minimum - range / 2) : minimum;
+            const upper = maximum === minimum ? lower + range : maximum;
+            const x = index => 66 + 630 * (rows.length === 1 ? 0.5 : index / (rows.length - 1));
+            const y = value => 140 - 122 * (value - lower) / (upper - lower);
+
+            function shape(tag, attributes, content, parent = svg) {
+                const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+                for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+                if (content) element.textContent = content;
+                parent.appendChild(element);
+                return element;
+            }
+
+            const format = new Intl.NumberFormat('zh-TW', {maximumFractionDigits: 1});
+            for (const tick of [lower, (lower + upper) / 2, upper]) {
+                shape('line', {x1: 66, x2: 696, y1: y(tick), y2: y(tick), stroke: '#cbd5e1'});
+                shape('text', {x: 60, y: y(tick) + 4, 'text-anchor': 'end', fill: '#334155', 'font-size': 13}, format.format(tick));
+            }
+            let path = '';
+            let previous = false;
+            rows.forEach((row, index) => {
+                const value = row[key];
+                if (Number.isFinite(value)) path += (previous ? ' L' : ' M') + x(index) + ',' + y(value);
+                previous = Number.isFinite(value);
+            });
+            shape('path', {d: path, fill: 'none', stroke: color, 'stroke-width': 2});
+            rows.forEach((row, index) => {
+                const value = row[key];
+                if (!Number.isFinite(value)) return;
+                const dot = shape('circle', {cx: x(index), cy: y(value), r: 3, fill: color});
+                shape('title', {}, row.date + ' ' + label + ' ' + format.format(value), dot);
+            });
+            const ticks = [...new Set([0, Math.floor((rows.length - 1) / 2), rows.length - 1])];
+            ticks.forEach(index => shape('text', {x: x(index), y: 165, 'text-anchor': rows.length === 1 ? 'middle' : index === 0 ? 'start' : index === rows.length - 1 ? 'end' : 'middle', fill: '#334155', 'font-size': 13}, rows[index].date));
+        }
+
+        async function loadMarginHistory(code, date) {
+            const request = ++historyRequest;
+            historyCharts.hidden = true;
+            historyStatus.textContent = '讀取觀察期趨勢…';
+            const isCurrent = () => request === historyRequest &&
+                String(currentStock) === code && currentDate === date;
+            try {
+                historyPromise ??= fetch('data/market_output/margin_history.json', {cache: 'no-cache'})
+                    .then(response => {
+                        if (!response.ok) throw new Error(response.status);
+                        return response.json();
+                    }).catch(error => {
+                        historyPromise = undefined;
+                        throw error;
+                    });
+                const data = await historyPromise;
+                if (!isCurrent()) return;
+                const rows = (Object.hasOwn(data.stocks, code) ? data.stocks[code] : [])
+                    .filter(row => row.date <= date);
+                const count = rows.filter(row => Number.isFinite(row.margin) && Number.isFinite(row.short)).length;
+                if (!count) {
+                    historyStatus.textContent = '截至選定交易日尚無可畫圖的融資融券紀錄。';
+                    return;
+                }
+                historyStatus.textContent = rows[0].date + ' 至 ' + rows.at(-1).date +
+                    ' ｜ ' + count + '/' + rows.length + ' 個觀察交易日有官方紀錄 ｜ ' + data.unit;
+                drawBalanceChart('margin-history-long', rows, 'margin', '融資餘額', '#1d4ed8');
+                drawBalanceChart('margin-history-short', rows, 'short', '融券餘額', '#b45309');
+                historyCharts.hidden = false;
+            } catch {
+                if (isCurrent()) historyStatus.textContent = '目前無法讀取融資融券趨勢。';
+            }
+        }
 
         let marginRequest = 0;
         const marginStatus = document.getElementById('margin-status');
@@ -718,6 +812,7 @@
             if (String(data.stock.code) === String(currentStock) && data.stock.date === currentDate) {
                 loadPublishedReport(String(data.stock.code), data.stock.date);
                 loadMargin(String(data.stock.code), data.stock.date);
+                loadMarginHistory(String(data.stock.code), data.stock.date);
             }
             let stock = data.stock;
             let market = data.market;
