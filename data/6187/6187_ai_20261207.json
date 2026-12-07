@@ -1,0 +1,722 @@
+{
+  "schema_version": "1.0",
+  "stock": {
+    "code": "6187",
+    "name": "6187",
+    "date": "2026-12-07",
+    "observation_start": "2026-08-31",
+    "observation_days": 66
+  },
+  "market": {
+    "close": 732.0,
+    "change_pct": -9.63,
+    "volume": 1288.0,
+    "vwap": 740.84,
+    "ma5_volume": 2748.2,
+    "volume_vs_ma5_pct": 46.87
+  },
+  "concentration": {
+    "buy_branch_count": 524,
+    "sell_branch_count": 375,
+    "top5_buy_pct": 49.8,
+    "top10_buy_pct": 61.4,
+    "top15_buy_pct": 65.8,
+    "top5_sell_pct": 38.5,
+    "top10_sell_pct": 52.3,
+    "top15_sell_pct": 58.9
+  },
+  "key_brokers": {
+    "today_top_buyers": [
+      {
+        "broker": "1470 摩根士丹利",
+        "today_net": 180.0,
+        "today_buy": 250.0,
+        "today_sell": 70.0,
+        "today_buy_avg": 742.22,
+        "today_sell_avg": 751.43,
+        "pct_of_5ma_volume": 6.55,
+        "pct_of_today_volume": 11.9
+      },
+      {
+        "broker": "1440 美林證券",
+        "today_net": 136.0,
+        "today_buy": 149.0,
+        "today_sell": 13.0,
+        "today_buy_avg": 746.25,
+        "today_sell_avg": 732.0,
+        "pct_of_5ma_volume": 4.95,
+        "pct_of_today_volume": 6.02
+      },
+      {
+        "broker": "9654 富邦永和",
+        "today_net": 48.13,
+        "today_buy": 50.18,
+        "today_sell": 2.05,
+        "today_buy_avg": 729.01,
+        "today_sell_avg": 751.98,
+        "pct_of_5ma_volume": 1.75,
+        "pct_of_today_volume": 1.94
+      },
+      {
+        "broker": "9268 凱基台北",
+        "today_net": 22.91,
+        "today_buy": 129.02,
+        "today_sell": 106.12,
+        "today_buy_avg": 753.58,
+        "today_sell_avg": 743.56,
+        "pct_of_5ma_volume": 0.83,
+        "pct_of_today_volume": 8.74
+      },
+      {
+        "broker": "8842 玉山新莊",
+        "today_net": 15.1,
+        "today_buy": 15.2,
+        "today_sell": 0.1,
+        "today_buy_avg": 759.63,
+        "today_sell_avg": 733.0,
+        "pct_of_5ma_volume": 0.55,
+        "pct_of_today_volume": 0.57
+      },
+      {
+        "broker": "1590 花旗環球",
+        "today_net": 15.0,
+        "today_buy": 15.0,
+        "today_sell": 0.0,
+        "today_buy_avg": 742.8,
+        "today_sell_avg": 0.0,
+        "pct_of_5ma_volume": 0.55,
+        "pct_of_today_volume": 0.56
+      },
+      {
+        "broker": "983K 元大學甲",
+        "today_net": 7.02,
+        "today_buy": 7.02,
+        "today_sell": 0.0,
+        "today_buy_avg": 737.84,
+        "today_sell_avg": 0.0,
+        "pct_of_5ma_volume": 0.26,
+        "pct_of_today_volume": 0.26
+      },
+      {
+        "broker": "9875 元大土城永",
+        "today_net": 6.89,
+        "today_buy": 10.0,
+        "today_sell": 3.11,
+        "today_buy_avg": 730.5,
+        "today_sell_avg": 732.66,
+        "pct_of_5ma_volume": 0.25,
+        "pct_of_today_volume": 0.49
+      },
+      {
+        "broker": "981a 元大歸仁",
+        "today_net": 5.35,
+        "today_buy": 5.45,
+        "today_sell": 0.1,
+        "today_buy_avg": 729.98,
+        "today_sell_avg": 733.19,
+        "pct_of_5ma_volume": 0.19,
+        "pct_of_today_volume": 0.21
+      },
+      {
+        "broker": "9211 凱基台南",
+        "today_net": 4.19,
+        "today_buy": 4.19,
+        "today_sell": 0.0,
+        "today_buy_avg": 729.75,
+        "today_sell_avg": 0.0,
+        "pct_of_5ma_volume": 0.15,
+        "pct_of_today_volume": 0.16
+      }
+    ],
+    "today_top_sellers": [
+      {
+        "broker": "779V 國票天祥",
+        "today_net": -79.99,
+        "today_buy": 0.01,
+        "today_sell": 80.0,
+        "today_buy_avg": 733.0,
+        "today_sell_avg": 729.0,
+        "pct_of_5ma_volume": 2.91,
+        "pct_of_today_volume": 2.98
+      },
+      {
+        "broker": "1480 美商高盛亞",
+        "today_net": -64.73,
+        "today_buy": 57.0,
+        "today_sell": 121.73,
+        "today_buy_avg": 735.75,
+        "today_sell_avg": 734.63,
+        "pct_of_5ma_volume": 2.36,
+        "pct_of_today_volume": 6.65
+      },
+      {
+        "broker": "1650 星洲瑞銀",
+        "today_net": -59.0,
+        "today_buy": 81.0,
+        "today_sell": 140.0,
+        "today_buy_avg": 744.12,
+        "today_sell_avg": 739.34,
+        "pct_of_5ma_volume": 2.15,
+        "pct_of_today_volume": 8.22
+      },
+      {
+        "broker": "9600 富邦",
+        "today_net": -35.48,
+        "today_buy": 4.02,
+        "today_sell": 39.5,
+        "today_buy_avg": 731.74,
+        "today_sell_avg": 729.67,
+        "pct_of_5ma_volume": 1.29,
+        "pct_of_today_volume": 1.62
+      },
+      {
+        "broker": "700Z 兆豐高雄",
+        "today_net": -22.99,
+        "today_buy": 0.01,
+        "today_sell": 23.0,
+        "today_buy_avg": 735.0,
+        "today_sell_avg": 739.22,
+        "pct_of_5ma_volume": 0.84,
+        "pct_of_today_volume": 0.86
+      },
+      {
+        "broker": "1560 港商野村",
+        "today_net": -21.0,
+        "today_buy": 3.0,
+        "today_sell": 24.0,
+        "today_buy_avg": 779.67,
+        "today_sell_avg": 745.04,
+        "pct_of_5ma_volume": 0.76,
+        "pct_of_today_volume": 1.0
+      },
+      {
+        "broker": "8440 摩根大通",
+        "today_net": -20.0,
+        "today_buy": 18.0,
+        "today_sell": 38.0,
+        "today_buy_avg": 733.72,
+        "today_sell_avg": 738.0,
+        "pct_of_5ma_volume": 0.73,
+        "pct_of_today_volume": 2.08
+      },
+      {
+        "broker": "9676 富邦仁愛",
+        "today_net": -18.55,
+        "today_buy": 1.32,
+        "today_sell": 19.87,
+        "today_buy_avg": 762.13,
+        "today_sell_avg": 735.85,
+        "pct_of_5ma_volume": 0.67,
+        "pct_of_today_volume": 0.79
+      },
+      {
+        "broker": "6460 大昌",
+        "today_net": -14.0,
+        "today_buy": 5.0,
+        "today_sell": 19.0,
+        "today_buy_avg": 736.2,
+        "today_sell_avg": 731.84,
+        "pct_of_5ma_volume": 0.51,
+        "pct_of_today_volume": 0.89
+      },
+      {
+        "broker": "9B00 台新",
+        "today_net": -10.76,
+        "today_buy": 3.67,
+        "today_sell": 14.43,
+        "today_buy_avg": 743.71,
+        "today_sell_avg": 749.95,
+        "pct_of_5ma_volume": 0.39,
+        "pct_of_today_volume": 0.67
+      }
+    ],
+    "observation_accumulators": [
+      {
+        "broker": "1480 美商高盛亞",
+        "cumulative_net": 1060.7,
+        "previous_cumulative_net": 1125.43,
+        "today_net": -64.73,
+        "buy_cost_avg": 1170.09,
+        "buy_days": 34,
+        "state": "reducing_position",
+        "confidence": "high"
+      },
+      {
+        "broker": "8440 摩根大通",
+        "cumulative_net": 634.6,
+        "previous_cumulative_net": 654.6,
+        "today_net": -20.0,
+        "buy_cost_avg": 1219.25,
+        "buy_days": 38,
+        "state": "reducing_position",
+        "confidence": "high"
+      },
+      {
+        "broker": "1650 星洲瑞銀",
+        "cumulative_net": 488.49,
+        "previous_cumulative_net": 547.49,
+        "today_net": -59.0,
+        "buy_cost_avg": 1080.34,
+        "buy_days": 35,
+        "state": "reducing_position",
+        "confidence": "high"
+      },
+      {
+        "broker": "1560 港商野村",
+        "cumulative_net": 413.09,
+        "previous_cumulative_net": 434.09,
+        "today_net": -21.0,
+        "buy_cost_avg": 1171.1,
+        "buy_days": 28,
+        "state": "reducing_position",
+        "confidence": "high"
+      },
+      {
+        "broker": "9A00 永豐金",
+        "cumulative_net": 373.27,
+        "previous_cumulative_net": 377.67,
+        "today_net": -4.4,
+        "buy_cost_avg": 1265.42,
+        "buy_days": 30,
+        "state": "retreating",
+        "confidence": "high"
+      },
+      {
+        "broker": "8960 上海匯豐",
+        "cumulative_net": 213.34,
+        "previous_cumulative_net": 213.34,
+        "today_net": 0.0,
+        "buy_cost_avg": 1135.64,
+        "buy_days": 18,
+        "state": "steady_accumulation",
+        "confidence": "high"
+      },
+      {
+        "broker": "111E 台企銀桃園",
+        "cumulative_net": 212.39,
+        "previous_cumulative_net": 212.37,
+        "today_net": 0.02,
+        "buy_cost_avg": 1482.59,
+        "buy_days": 18,
+        "state": "steady_accumulation",
+        "confidence": "high"
+      },
+      {
+        "broker": "8880 國泰綜合",
+        "cumulative_net": 152.44,
+        "previous_cumulative_net": 162.51,
+        "today_net": -10.07,
+        "buy_cost_avg": 1191.94,
+        "buy_days": 31,
+        "state": "reducing_position",
+        "confidence": "high"
+      },
+      {
+        "broker": "1260 宏遠",
+        "cumulative_net": 151.71,
+        "previous_cumulative_net": 151.66,
+        "today_net": 0.05,
+        "buy_cost_avg": 1227.63,
+        "buy_days": 34,
+        "state": "steady_accumulation",
+        "confidence": "high"
+      },
+      {
+        "broker": "981a 元大歸仁",
+        "cumulative_net": 147.98,
+        "previous_cumulative_net": 142.63,
+        "today_net": 5.35,
+        "buy_cost_avg": 1228.71,
+        "buy_days": 42,
+        "state": "accelerating_accumulation",
+        "confidence": "high"
+      },
+      {
+        "broker": "9B00 台新",
+        "cumulative_net": 145.68,
+        "previous_cumulative_net": 156.44,
+        "today_net": -10.76,
+        "buy_cost_avg": 1232.47,
+        "buy_days": 36,
+        "state": "reducing_position",
+        "confidence": "high"
+      },
+      {
+        "broker": "779D 國票台南",
+        "cumulative_net": 132.54,
+        "previous_cumulative_net": 132.54,
+        "today_net": 0.0,
+        "buy_cost_avg": 1157.02,
+        "buy_days": 33,
+        "state": "steady_accumulation",
+        "confidence": "high"
+      },
+      {
+        "broker": "9654 富邦永和",
+        "cumulative_net": 119.84,
+        "previous_cumulative_net": 71.71,
+        "today_net": 48.13,
+        "buy_cost_avg": 1127.21,
+        "buy_days": 32,
+        "state": "accelerating_accumulation",
+        "confidence": "high"
+      },
+      {
+        "broker": "9858 元大龍潭",
+        "cumulative_net": 119.36,
+        "previous_cumulative_net": 119.6,
+        "today_net": -0.24,
+        "buy_cost_avg": 918.43,
+        "buy_days": 26,
+        "state": "retreating",
+        "confidence": "high"
+      },
+      {
+        "broker": "5380 第一金證券",
+        "cumulative_net": 107.91,
+        "previous_cumulative_net": 107.91,
+        "today_net": 0.0,
+        "buy_cost_avg": 1144.35,
+        "buy_days": 26,
+        "state": "steady_accumulation",
+        "confidence": "high"
+      }
+    ],
+    "observation_distributors": [
+      {
+        "broker": "1470 摩根士丹利",
+        "cumulative_net": -1506.77,
+        "previous_cumulative_net": -1686.77,
+        "today_net": 180.0,
+        "sell_days": 37,
+        "state": "large_rebound_buying",
+        "confidence": "high"
+      },
+      {
+        "broker": "1590 花旗環球",
+        "cumulative_net": -957.26,
+        "previous_cumulative_net": -972.26,
+        "today_net": 15.0,
+        "sell_days": 25,
+        "state": "short_term_trading",
+        "confidence": "high"
+      },
+      {
+        "broker": "9800 元大",
+        "cumulative_net": -882.44,
+        "previous_cumulative_net": -881.74,
+        "today_net": -0.7,
+        "sell_days": 32,
+        "state": "continued_selling",
+        "confidence": "high"
+      },
+      {
+        "broker": "9268 凱基台北",
+        "cumulative_net": -881.41,
+        "previous_cumulative_net": -904.32,
+        "today_net": 22.91,
+        "sell_days": 37,
+        "state": "short_term_trading",
+        "confidence": "high"
+      },
+      {
+        "broker": "1440 美林證券",
+        "cumulative_net": -810.0,
+        "previous_cumulative_net": -946.0,
+        "today_net": 136.0,
+        "sell_days": 33,
+        "state": "large_rebound_buying",
+        "confidence": "high"
+      },
+      {
+        "broker": "5850 統一",
+        "cumulative_net": -670.62,
+        "previous_cumulative_net": -668.72,
+        "today_net": -1.9,
+        "sell_days": 38,
+        "state": "continued_selling",
+        "confidence": "high"
+      },
+      {
+        "broker": "779c 國票敦北",
+        "cumulative_net": -611.25,
+        "previous_cumulative_net": -611.25,
+        "today_net": 0.0,
+        "sell_days": 29,
+        "state": "continued_selling",
+        "confidence": "high"
+      },
+      {
+        "broker": "9A81 永豐金匯立",
+        "cumulative_net": -511.26,
+        "previous_cumulative_net": -511.26,
+        "today_net": 0.0,
+        "sell_days": 22,
+        "state": "continued_selling",
+        "confidence": "high"
+      },
+      {
+        "broker": "7000 兆豐",
+        "cumulative_net": -373.55,
+        "previous_cumulative_net": -372.54,
+        "today_net": -1.01,
+        "sell_days": 18,
+        "state": "continued_selling",
+        "confidence": "high"
+      },
+      {
+        "broker": "9604 富邦陽明",
+        "cumulative_net": -249.83,
+        "previous_cumulative_net": -249.8,
+        "today_net": -0.03,
+        "sell_days": 26,
+        "state": "continued_selling",
+        "confidence": "high"
+      },
+      {
+        "broker": "981X 元大新生",
+        "cumulative_net": -226.04,
+        "previous_cumulative_net": -225.74,
+        "today_net": -0.3,
+        "sell_days": 20,
+        "state": "continued_selling",
+        "confidence": "high"
+      },
+      {
+        "broker": "6160 中國信託證",
+        "cumulative_net": -223.69,
+        "previous_cumulative_net": -223.9,
+        "today_net": 0.21,
+        "sell_days": 24,
+        "state": "short_term_trading",
+        "confidence": "high"
+      },
+      {
+        "broker": "9100 群益",
+        "cumulative_net": -220.51,
+        "previous_cumulative_net": -219.53,
+        "today_net": -0.98,
+        "sell_days": 31,
+        "state": "continued_selling",
+        "confidence": "high"
+      },
+      {
+        "broker": "8450 康和",
+        "cumulative_net": -196.95,
+        "previous_cumulative_net": -196.95,
+        "today_net": 0.0,
+        "sell_days": 19,
+        "state": "continued_selling",
+        "confidence": "high"
+      },
+      {
+        "broker": "9326 永昌南京",
+        "cumulative_net": -177.32,
+        "previous_cumulative_net": -177.28,
+        "today_net": -0.04,
+        "sell_days": 22,
+        "state": "continued_selling",
+        "confidence": "high"
+      }
+    ],
+    "important_events": [
+      {
+        "broker": "9A00 永豐金",
+        "event": "large_seller_extreme",
+        "today_net": -791.64,
+        "pct_of_5ma_volume": 32.16,
+        "event_date": "2026-11-27",
+        "level": "extreme",
+        "days_ago": 6
+      },
+      {
+        "broker": "9227 凱基城中",
+        "event": "large_buyer_extreme",
+        "today_net": 688.0,
+        "pct_of_5ma_volume": 30.19,
+        "event_date": "2026-11-30",
+        "level": "extreme",
+        "days_ago": 5
+      },
+      {
+        "broker": "9268 凱基台北",
+        "event": "large_seller_major",
+        "today_net": -378.24,
+        "pct_of_5ma_volume": 16.6,
+        "event_date": "2026-11-30",
+        "level": "major",
+        "days_ago": 5
+      },
+      {
+        "broker": "1560 港商野村",
+        "event": "large_buyer_major",
+        "today_net": 273.0,
+        "pct_of_5ma_volume": 11.98,
+        "event_date": "2026-11-30",
+        "level": "major",
+        "days_ago": 5
+      },
+      {
+        "broker": "7000 兆豐",
+        "event": "large_seller_major",
+        "today_net": -273.01,
+        "pct_of_5ma_volume": 11.98,
+        "event_date": "2026-11-30",
+        "level": "major",
+        "days_ago": 5
+      },
+      {
+        "broker": "1480 美商高盛亞",
+        "event": "large_buyer_major",
+        "today_net": 268.12,
+        "pct_of_5ma_volume": 10.89,
+        "event_date": "2026-11-27",
+        "level": "major",
+        "days_ago": 6
+      },
+      {
+        "broker": "8450 康和",
+        "event": "large_buyer_important",
+        "today_net": 301.0,
+        "pct_of_5ma_volume": 8.83,
+        "event_date": "2026-12-02",
+        "level": "important",
+        "days_ago": 3
+      },
+      {
+        "broker": "1650 星洲瑞銀",
+        "event": "large_buyer_important",
+        "today_net": 246.0,
+        "pct_of_5ma_volume": 8.29,
+        "event_date": "2026-12-01",
+        "level": "important",
+        "days_ago": 4
+      },
+      {
+        "broker": "9600 富邦",
+        "event": "large_buyer_important",
+        "today_net": 223.97,
+        "pct_of_5ma_volume": 7.55,
+        "event_date": "2026-12-01",
+        "level": "important",
+        "days_ago": 4
+      },
+      {
+        "broker": "1470 摩根士丹利",
+        "event": "large_buyer_active",
+        "today_net": 180.0,
+        "pct_of_5ma_volume": 6.55,
+        "event_date": "2026-12-07",
+        "level": "important",
+        "days_ago": 0
+      },
+      {
+        "broker": "9200 凱基",
+        "event": "large_seller_important",
+        "today_net": -176.0,
+        "pct_of_5ma_volume": 5.16,
+        "event_date": "2026-12-02",
+        "level": "important",
+        "days_ago": 3
+      },
+      {
+        "broker": "1440 美林證券",
+        "event": "large_buyer_active",
+        "today_net": 136.0,
+        "pct_of_5ma_volume": 4.95,
+        "event_date": "2026-12-07",
+        "level": "normal",
+        "days_ago": 0
+      },
+      {
+        "broker": "1590 花旗環球",
+        "event": "large_buyer_normal",
+        "today_net": 145.0,
+        "pct_of_5ma_volume": 4.8,
+        "event_date": "2026-12-04",
+        "level": "normal",
+        "days_ago": 1
+      },
+      {
+        "broker": "9A81 永豐金匯立",
+        "event": "large_buyer_normal",
+        "today_net": 105.0,
+        "pct_of_5ma_volume": 3.48,
+        "event_date": "2026-12-04",
+        "level": "normal",
+        "days_ago": 1
+      }
+    ]
+  },
+  "broker_states": {
+    "accelerating_accumulation": [
+      "981a 元大歸仁",
+      "9654 富邦永和"
+    ],
+    "steady_accumulation": [
+      "8960 上海匯豐",
+      "111E 台企銀桃園",
+      "1260 宏遠",
+      "779D 國票台南",
+      "5380 第一金證券"
+    ],
+    "new_large_buyers": [],
+    "large_rebound_buying": [
+      "1470 摩根士丹利",
+      "1440 美林證券"
+    ],
+    "reducing_position": [
+      "1480 美商高盛亞",
+      "8440 摩根大通",
+      "1650 星洲瑞銀",
+      "1560 港商野村",
+      "8880 國泰綜合",
+      "9B00 台新"
+    ],
+    "continued_selling": [
+      "9800 元大",
+      "5850 統一",
+      "779c 國票敦北",
+      "9A81 永豐金匯立",
+      "7000 兆豐",
+      "9604 富邦陽明",
+      "981X 元大新生",
+      "9100 群益",
+      "8450 康和",
+      "9326 永昌南京",
+      "9227 凱基城中"
+    ],
+    "short_term_trading": [
+      "1590 花旗環球",
+      "9268 凱基台北",
+      "6160 中國信託證",
+      "9600 富邦"
+    ],
+    "retreating": [
+      "9A00 永豐金",
+      "9858 元大龍潭",
+      "9200 凱基"
+    ]
+  },
+  "analysis_constraints": {
+    "observation_period_only": true,
+    "do_not_assume_pre_observation_holdings": true,
+    "single_day_buy_not_equal_accumulation": true,
+    "single_day_sell_not_equal_distribution": true,
+    "price_action_must_validate_broker_behavior": true,
+    "event_thresholds": {
+      "normal_pct_of_5ma": 3,
+      "important_pct_of_5ma": 5,
+      "major_pct_of_5ma": 10,
+      "extreme_pct_of_5ma": 20
+    },
+    "event_memory_days": {
+      "normal": 2,
+      "important": 5,
+      "major": 7,
+      "extreme": 10
+    },
+    "primary_broker_importance_metric": "pct_of_5ma_volume",
+    "secondary_broker_importance_metric": "pct_of_today_volume"
+  }
+}
