@@ -287,10 +287,41 @@
             font-weight: bold;
             cursor: pointer;
         }
+        .daily-sector {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-inline-start: 4px solid var(--brand-primary);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+        .daily-sector h2 { font-size: 16px; margin: 0; }
+        .daily-sector time { color: #475569; font-size: 13px; font-weight: normal; }
+        .daily-sector p { margin: 4px 0; }
+        .daily-sector summary { color: #1d4ed8; cursor: pointer; font-weight: 600; }
+        .daily-sector ul { margin: 4px 0; padding-inline-start: 1.5em; }
+        .daily-sector a { color: #1d4ed8; }
     </style>
 </head>
 <body>
     <div class="container">
+        <section class="daily-sector" aria-labelledby="daily-sector-title">
+            <h2 id="daily-sector-title">每日主流類股 <time datetime="2026-12-07">2026/12/07 收盤</time></h2>
+            <p><strong>無類股達到同步起漲門檻。</strong> 生技醫療有 4 檔放量突破，前一交易日為 1 檔。全族群 30／154 檔上漲（19.5%），漲跌幅中位數 −1.17%，加權指數下跌 5.07%。</p>
+            <details>
+                <summary>查看起漲股與天鈺同業表現</summary>
+                <ul aria-label="起漲股的收盤漲幅與相對前 20 日均量">
+                    <li>6785 昱展新藥 +9.96%，成交量為前 20 日均量的 4.05 倍</li>
+                    <li>6703 軒郁 +4.25%，2.12 倍</li>
+                    <li>1731 美吾華 +4.11%，4.42 倍</li>
+                    <li>4198 欣大健康 +2.36%，2.50 倍</li>
+                </ul>
+                <p>其餘官方產業各自最多 1 檔符合個股條件。天鈺（4961）收 175 元、跌 1.13%，成交量為前 20 日均量的 0.53 倍。抽查的聯詠、敦泰、瑞鼎、矽創、晶宏也全數收跌。</p>
+                <p>個股篩選採未還原收盤行情，要求漲幅至少 2% 且強於大盤、收盤突破前 10 日最高價、成交量至少為前 20 日均量的 1.5 倍，且截至前一交易日的近 5 日漲幅低於 8%。類股同步起漲至少須有 3 檔符合，占族群至少 25%，且全族群至少 65% 上漲。</p>
+                <p><a href="https://openapi.twse.com.tw/v1/opendata/t187ap03_L">上市產業分類</a> · <a href="https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O">上櫃產業分類</a> · <a href="https://www.cna.com.tw/news/afe/202612070113.aspx">大盤收盤行情</a></p>
+            </details>
+        </section>
         <div id="alert-box"></div>
 
         <header>
