@@ -1378,11 +1378,11 @@
 
         // 渲染每日買賣消長矩陣表格 (分組標題：買超分點 vs 賣超分點)
         function renderHistoryMatrix(history, topBuyers, topSellers) {
-            let dates = history.map(h => h.stock.date);
+            const newestFirst = history.slice().reverse();
             let table = `<table class="matrix-table"><thead><tr>`;
             table += `<th>券商分點 (點擊切換走勢)</th>`;
-            dates.forEach(d => {
-                table += `<th>${d.slice(5)}</th>`;
+            newestFirst.forEach(day => {
+                table += `<th>${day.stock.date.slice(5)}</th>`;
             });
             table += `<th style="background:#e2e8f0; color:#1e293b;">波段總計</th></tr></thead><tbody>`;
 
@@ -1391,8 +1391,8 @@
                 let row = `<tr><td style="cursor:pointer; color:#2563eb; text-decoration:underline;" onclick="selectBrokerFromTable('${b.broker}')">${typeTag} ${b.broker}</td>`;
                 let totalNet = 0;
 
-                dates.forEach((d, idx) => {
-                    let val = getBrokerDayNet(history[idx], b.broker);
+                newestFirst.forEach(day => {
+                    let val = getBrokerDayNet(day, b.broker);
                     totalNet += val;
 
                     let cls = val > 0 ? 'val-buy' : (val < 0 ? 'val-sell' : 'val-zero');
@@ -1410,7 +1410,7 @@
 
             // 1. 買超分點群組
             if (topBuyers.length > 0) {
-                table += `<tr style="background:#fef2f2;"><td colspan="${dates.length + 2}" style="font-weight:bold; color:#dc2626; padding:7px 12px; text-align:left; border-top:2px solid #fecaca; border-bottom:1px solid #fecaca;">🔴 【波段買超主力】（加碼吃貨大戶）</td></tr>`;
+                table += `<tr style="background:#fef2f2;"><td colspan="${newestFirst.length + 2}" style="font-weight:bold; color:#dc2626; padding:7px 12px; text-align:left; border-top:2px solid #fecaca; border-bottom:1px solid #fecaca;">🔴 【波段買超主力】（加碼吃貨大戶）</td></tr>`;
                 topBuyers.forEach(b => {
                     table += renderBrokerRow(b, '🔴');
                 });
@@ -1418,7 +1418,7 @@
 
             // 2. 賣超分點群組
             if (topSellers.length > 0) {
-                table += `<tr style="background:#f0fdf4;"><td colspan="${dates.length + 2}" style="font-weight:bold; color:#16a34a; padding:7px 12px; text-align:left; border-top:2px solid #bbf7d0; border-bottom:1px solid #bbf7d0;">🟢 【波段賣超主力】（調節出貨大戶）</td></tr>`;
+                table += `<tr style="background:#f0fdf4;"><td colspan="${newestFirst.length + 2}" style="font-weight:bold; color:#16a34a; padding:7px 12px; text-align:left; border-top:2px solid #bbf7d0; border-bottom:1px solid #bbf7d0;">🟢 【波段賣超主力】（調節出貨大戶）</td></tr>`;
                 topSellers.forEach(b => {
                     table += renderBrokerRow(b, '🟢');
                 });
