@@ -302,7 +302,23 @@
         .daily-sector summary { color: #1d4ed8; cursor: pointer; font-weight: 600; }
         .daily-sector ul { margin: 4px 0; padding-inline-start: 1.5em; }
         .daily-sector a { color: #1d4ed8; }
-    </style>
+    #daily-report-text {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;color:#1e293b}
+        #daily-report-text :is(h3,h4,p,strong,small,table,details){white-space:normal}
+        #daily-report-text h3 {font-size:1.25rem;margin:18px 0 10px}
+        #daily-report-text h4 {font-size:1.1rem;margin:22px 0 10px}
+        #daily-report-text>strong {display:block;margin:12px 0 4px}
+        #daily-report-text p {margin:4px 0 14px}
+        #daily-report-text table {width:100%;border-collapse:collapse;margin:14px 0;text-align:left}
+        #daily-report-text :is(th,td) {padding:9px 12px;border-bottom:1px solid #dbe4ed;text-align:left;vertical-align:top}
+        #daily-report-text th {background:#edf3f8}
+        #daily-report-text .report-call {background:#eef7fa;border-left:4px solid #0e7490;padding:12px}
+        #daily-report-text details div {white-space:pre-wrap;margin-top:12px}
+        #daily-report-text summary {cursor:pointer;font-weight:bold;color:#155e75;padding:12px 0}
+        @media(max-width:600px){section[aria-labelledby="daily-report-title"]{margin:6px!important;padding:10px!important}
+        #daily-report-text :is(th,td){font-size:14px;padding:7px 3px}
+        #daily-report-text td:first-child{min-width:4.6em}
+        #daily-report-text td:nth-child(2):not(:last-child){min-width:4.2em}}
+        </style>
 </head>
 <body>
     <div class="container">
@@ -486,7 +502,7 @@
             <h2 id="daily-report-title">每日籌碼報告</h2>
             <button type="button" id="copy-daily-report" disabled>複製到 LINE</button>
             <p id="daily-report-status" role="status">請先選擇股票與日期。</p>
-            <pre id="daily-report-text" style="white-space: pre-wrap; overflow-wrap: anywhere; font: inherit;"></pre>
+            <div id="daily-report-text"></div>
         </section>
     <script>
 
@@ -523,15 +539,60 @@
         const reportStatus = document.getElementById('daily-report-status');
         const copyReport = document.getElementById('copy-daily-report');
 
+        let dailyCopyText = '';
         function showDailyReport(text, status = '') {
-            reportText.textContent = text;
+            reportText.replaceChildren();
             reportStatus.textContent = status;
             copyReport.disabled = !text;
+            dailyCopyText = text;
+            const chunks = text.replace(/\r/g,'').split(/^## 完整分析\s*$/m);
+            if (chunks.length !== 2 || !chunks[0].includes('分析面向')) {
+                reportText.textContent = text;
+                return;
+            }
+            const create = (parent, tag, value) => {
+                const node = document.createElement(tag);
+                if (value) node.textContent = value.replace(/\*\*/g,'');
+                parent.appendChild(node);
+                return node;
+            };
+            const lines = chunks[0].trim().split('\n');
+            const copy = [];
+            let table;
+            for (let raw of lines) {
+                const line = raw.trim();
+                if (line.startsWith('|') && line.endsWith('|')) {
+                    const cells = line.slice(1,-1).split('|').map(v=>v.trim());
+                    if (cells.every(v=>/^:?-+:?$/.test(v))) continue;
+                    const header = !table;
+                    if (header) {
+                        table = create(reportText,'table');
+                    }
+                    const row = create(table,'tr');
+                    for (const cell of cells) {
+                        const holder = create(row,header?'th':'td');
+                        create(holder,cell.startsWith('**')?'strong':'span',cell);
+                    }
+                    if (!header) copy.push(cells[0]+'　'+cells.slice(1).join('　'));
+                    continue;
+                }
+                table = null;
+                const clean = line.replace(/^#{2,3} +/,'');
+                copy.push(clean);
+                if (!line) continue;
+                const tag = line.startsWith('【')?'small':line.startsWith('## ')?'h3':line.startsWith('### ')?'h4':line.startsWith('**')?'strong':'p';
+                const node = create(reportText,tag,clean);
+                if (clean.startsWith('**主判斷')) node.className = 'report-call';
+            }
+            const details = create(reportText,'details');
+            create(details,'summary','展開／收合完整分析');
+            create(details,'div',chunks[1].trim());
+            dailyCopyText = copy.join('\n').replace(/\*\*/g,'')+'\n\n完整分析\n'+chunks[1].trim();
         }
 
         copyReport.addEventListener('click', async () => {
             try {
-                await navigator.clipboard.writeText(reportText.textContent);
+                await navigator.clipboard.writeText(dailyCopyText);
                 reportStatus.textContent = '已複製日報。';
             } catch {
                 reportStatus.textContent = '請選取報告文字後手動複製。';
