@@ -324,7 +324,7 @@
         #daily-report-text details>div {margin-top:12px}
         #daily-report-text>div>p:first-child {font-size:14px;color:#475569}
         #daily-report-text summary {cursor:pointer;font-weight:bold;color:#155e75;padding:12px 0}
-        @media(max-width:600px){section[aria-labelledby="daily-report-title"]{margin:6px!important;padding:10px!important}
+        @media(max-width:600px){section:is([aria-labelledby="margin-title"],[aria-labelledby="daily-report-title"]){padding:10px!important}
         #daily-report-text :is(th,td){font-size:14px;padding:7px 3px}
         #daily-report-text td:first-child{min-width:4.6em}
         #daily-report-text td:nth-child(2):not(:last-child){min-width:4.2em}}
@@ -482,6 +482,26 @@
                 </div>
             </div>
         </div>
+        <section aria-labelledby="margin-title" style="margin: 20px 0; padding: 18px; background: white; color: #1e293b; border-radius: 10px;">
+            <h2 id="margin-title">融資融券</h2>
+            <p id="margin-status" role="status">請先選擇股票與日期。</p>
+            <div id="margin-balances" hidden></div>
+            <p id="margin-history-status" role="status"></p>
+            <div id="margin-history-charts" hidden>
+                <h3>融資餘額</h3>
+                <svg id="margin-history-long" viewBox="0 0 720 180" role="img" style="width:100%;height:auto;display:block"></svg>
+                <h3>融券餘額</h3>
+                <svg id="margin-history-short" viewBox="0 0 720 180" role="img" style="width:100%;height:auto;display:block"></svg>
+            </div>
+
+        </section>
+
+        <section aria-labelledby="daily-report-title" style="margin: 20px 0; padding: 18px; background: white; color: #1e293b; border-radius: 10px;">
+            <h2 id="daily-report-title">每日籌碼報告</h2>
+            <button type="button" id="copy-daily-report" disabled>複製到 LINE</button>
+            <p id="daily-report-status" role="status">請先選擇股票與日期。</p>
+            <div id="daily-report-text"></div>
+        </section>
     </div>
 
     <!-- 放大燈箱 Modal -->
@@ -494,26 +514,6 @@
     </div>
 
 
-        <section aria-labelledby="margin-title" style="margin: 20px; padding: 18px; background: white; color: #1e293b; border-radius: 10px;">
-            <h2 id="margin-title">融資融券</h2>
-            <p id="margin-status" role="status">請先選擇股票與日期。</p>
-            <div id="margin-balances" hidden></div>
-            <p id="margin-history-status" role="status"></p>
-            <div id="margin-history-charts" hidden>
-                <h3>融資餘額</h3>
-                <svg id="margin-history-long" viewBox="0 0 720 180" role="img" style="width:100%;max-width:900px"></svg>
-                <h3>融券餘額</h3>
-                <svg id="margin-history-short" viewBox="0 0 720 180" role="img" style="width:100%;max-width:900px"></svg>
-            </div>
-
-        </section>
-
-        <section aria-labelledby="daily-report-title" style="margin: 20px; padding: 18px; background: white; color: #1e293b; border-radius: 10px;">
-            <h2 id="daily-report-title">每日籌碼報告</h2>
-            <button type="button" id="copy-daily-report" disabled>複製到 LINE</button>
-            <p id="daily-report-status" role="status">請先選擇股票與日期。</p>
-            <div id="daily-report-text"></div>
-        </section>
     <script src="marked-17.0.5.js"></script>
     <script>
 
